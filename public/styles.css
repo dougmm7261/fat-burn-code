@@ -586,6 +586,22 @@ main { display: grid; gap: var(--gap); }
 .coach-strip h2 { font-size: 1.13rem; }
 .coach-strip p { margin-top: 3px; color: var(--muted); font-size: .9375rem; line-height: 1.4; }
 
+.source-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 22px 36px;
+  margin-top: 5px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  scroll-margin-block: 16px;
+}
+.source-footer h2 { font-size: 1.2rem; letter-spacing: -.02em; }
+.source-footer p, .source-footer ol { color: var(--muted); line-height: 1.5; }
+.source-footer p { margin-top: 5px; }
+.source-footer ol { display: grid; align-content: start; gap: 6px; margin: 0; padding-inline-start: 1.35rem; }
+.source-footer strong { color: var(--text); font-weight: 600; }
+.source-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
 dialog {
   padding: 0;
   background: linear-gradient(145deg, #202020, #141414 41%, #101010);
@@ -710,6 +726,7 @@ dialog::backdrop { background: #050505c8; backdrop-filter: blur(8px); }
   .timeline-grid { grid-template-columns: repeat(15, minmax(0, 1fr)); }
 }
 @media (max-width: 730px) {
+  .source-footer { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   :root { --gap: 13px; }
   .layout { display: block; }
   .rail {
