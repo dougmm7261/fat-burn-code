@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d0e">
+  <meta name="description" content="A 90-day tracker for the daily actions and results in Doug Allen’s Fat Burn Code.">
+  <title>Fat Burn Code</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-brand" viewBox="0 0 32 32"><path d="M16 2.25 28 9v14l-12 6.75L4 23V9L16 2.25Z"/><path d="m18.5 8-7 9H17l-3.5 7 8-10H16l2.5-6Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-today" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3.5 4v16.5H21M7.2 15.8l4.8-5 3.4 2.9 5-6"/><circle cx="20.4" cy="7.7" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M7.5 3v4m9-4v4M3.5 10H20M8 14h.1m4 0h.1m4 0h.1m-8.2 3h.1m4 0h.1"/></symbol>
+    <symbol id="i-coach" viewBox="0 0 24 24"><path d="M12 2.5 13.9 9l6.6 2-6.6 2-1.9 6.5-1.9-6.5-6.6-2 6.6-2L12 2.5Zm6.5 13.2 1 2.8 2.8 1-2.8 1-1 2.7-1-2.7-2.7-1 2.7-1 1-2.8Z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M5 4v16M12 4v16M19 4v16"/><rect x="3" y="7" width="4" height="4" rx="1" fill="var(--icon-bg, #111416)"/><rect x="10" y="13" width="4" height="4" rx="1" fill="var(--icon-bg, #111416)"/><rect x="17" y="8" width="4" height="4" rx="1" fill="var(--icon-bg, #111416)"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M10.1 5.5a5.9 5.9 0 0 0-5.5 6.2v4.8h5.5v-6H7.4a4 4 0 0 1 2.7-3.4V5.5Zm9.4 0a5.9 5.9 0 0 0-5.5 6.2v4.8h5.5v-6h-2.7a4 4 0 0 1 2.7-3.4V5.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-cardio" viewBox="0 0 24 24"><path d="M2.5 12h5l2.6-7 3.8 14 2.6-7h5"/></symbol>
+    <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3c2 3.3 6 6.6 6 11a6 6 0 1 1-12 0c0-4.4 4-7.7 6-11Z"/></symbol>
+    <symbol id="i-food" viewBox="0 0 24 24"><path d="M5 3v6a3 3 0 0 0 6 0V3M8 3v18M17 21v-7h3V3c-2 0-4 5-4 9 0 1.1 0 2 1 2"/></symbol>
+    <symbol id="i-mindset" viewBox="0 0 24 24"><path d="M5 20.5h15M6 17l.7-4.7 9-9a1.7 1.7 0 0 1 2.4 0l1.6 1.6a1.7 1.7 0 0 1 0 2.4l-9 9L6 17ZM14 5l5 5"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Skip to dashboard</a>
+  <div class="layout">
+    <aside class="rail">
+      <a href="#today" class="brand" aria-label="Fat Burn Code home">
+        <span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#i-brand"/></svg></span>
+        <span class="brand-copy">Fat Burn<span>Code</span></span>
+      </a>
+      <nav class="rail-nav" aria-label="Dashboard">
+        <a class="nav-link is-active" href="#today" aria-current="location"><svg class="icon" aria-hidden="true"><use href="#i-today"/></svg><span>Today</span></a>
+        <a class="nav-link" href="#trends"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg><span>Trends</span></a>
+        <a class="nav-link" href="#timeline"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>90-day log</span></a>
+        <button class="nav-link" type="button" id="coach-open"><svg class="icon" aria-hidden="true"><use href="#i-coach"/></svg><span>Coach</span></button>
+      </nav>
+      <div class="rail-footer">
+        <button class="nav-link" type="button" id="settings-open"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <a href="#today" class="compact-brand" aria-label="Fat Burn Code home"><span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#i-brand"/></svg></span><span>Fat Burn <strong>Code</strong></span></a>
+        <div class="topbar-date"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><time id="top-date">Today</time></div>
+        <button class="sync" type="button"><span class="sync-mark" aria-hidden="true"></span><span id="sync-label" role="status">Ready</span></button>
+        <button class="button icon-button mobile-settings" type="button" data-open="settings" aria-label="Settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></button>
+      </header>
+      <main id="main">
+        <div class="page-heading" id="today">
+          <div>
+            <p class="eyebrow page-kicker">Your 90-day dashboard</p>
+            <h1>Today</h1>
+          </div>
+          <button class="button button-primary" type="button" id="log-open"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Log check-in</button>
+        </div>
+        <div class="feature-grid">
+          <section class="surface progress-panel" aria-labelledby="day-heading">
+            <div class="progress-copy">
+              <p class="eyebrow">Program progress</p>
+              <h2 id="day-heading">Day <span id="day-number">01</span></h2>
+              <p class="phase-label" id="phase-label">Days 1–30</p>
+              <p id="progress-caption">0 of 90 days logged</p>
+            </div>
+            <div class="progress-graphic" aria-hidden="true">
+              <div class="ring-ticks"></div>
+              <div id="progress-ring" class="progress-ring" style="--progress:0%"></div>
+              <div class="ring-core"><span class="ring-number">90</span><span class="eyebrow">Day cycle</span></div>
+            </div>
+          </section>
+
+          <section class="surface quote-panel" aria-labelledby="quote-heading">
+            <svg class="quote-watermark" aria-hidden="true"><use href="#i-quote"/></svg>
+            <div class="panel-title quote-label"><svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg><h2 class="eyebrow" id="quote-heading">The Daily Code</h2></div>
+            <figure class="quote-preview">
+              <blockquote id="quote-text">“So I have choices.”</blockquote>
+              <figcaption id="quote-attribution">Doug Allen</figcaption>
+            </figure>
+            <button class="button button-quiet quote-button" id="quote-open" type="button">Open today’s quote</button>
+          </section>
+        </div>
+
+        <div class="detail-grid">
+          <section class="surface habits-panel" aria-labelledby="habits-heading">
+            <div class="section-intro">
+              <div><p class="eyebrow section-kicker">Leading KPIs</p><h2 id="habits-heading">Daily actions</h2></div>
+              <span id="habit-count" class="data-chip">0 of 4</span>
+            </div>
+            <div id="habit-list" class="habit-list" aria-live="polite"></div>
+            <div class="panel-footer"><p id="habit-summary">Track the actions you choose each day.</p><button class="button button-quiet" type="button" data-open="log">Log actions</button></div>
+          </section>
+
+          <section class="surface weight-panel" id="trends" aria-labelledby="weight-heading">
+            <div class="section-intro">
+              <div><p class="eyebrow section-kicker">Lagging KPIs</p><h2 id="weight-heading">Outcome trends</h2></div>
+              <div class="segment" role="group" aria-label="Trend range">
+                <button type="button" data-range="7" aria-pressed="true">7D</button>
+                <button type="button" data-range="30" aria-pressed="false">30D</button>
+                <button type="button" data-range="90" aria-pressed="false">90D</button>
+              </div>
+            </div>
+            <div class="trend-controls"><div class="metric-tabs" role="group" aria-label="Outcome metric"><button type="button" data-metric="weight" aria-pressed="true">Weight</button><button type="button" data-metric="energy" aria-pressed="false">Energy</button></div><span id="trend-goal"></span></div>
+            <div class="weight-metrics"><p class="weight-readout"><span id="weight-value">—</span> <span id="weight-unit">lb</span></p><p id="weight-delta">Awaiting baseline</p></div>
+            <div class="chart">
+              <div class="chart-stage">
+                <canvas id="weight-chart" role="img" aria-label="Weight trend"></canvas>
+                <div id="chart-empty" class="chart-empty"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg><p>Log a weigh-in to start your trend.</p></div>
+              </div>
+              <div class="chart-labels"><span id="chart-start"></span><span id="chart-end"></span></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="surface timeline-panel" id="timeline" aria-labelledby="timeline-heading">
+          <div class="section-intro">
+            <div><p class="eyebrow section-kicker">Program record</p><h2 id="timeline-heading">90-day log</h2></div>
+            <p id="timeline-summary" class="timeline-summary">0 of 90 days logged</p>
+          </div>
+          <div id="timeline-grid" class="timeline-grid" role="group" aria-label="Program days"></div>
+          <div class="timeline-footer">
+            <div class="timeline-phases" id="timeline-phases"><span>Days 1–30</span><span>Days 31–60</span><span>Days 61–90</span></div>
+            <div class="timeline-legend" aria-label="Day status key"><span class="key-logged">Logged</span><span class="key-today">Today</span><span class="key-empty">Open</span></div>
+          </div>
+        </section>
+
+        <section class="surface coach-strip" aria-labelledby="coach-heading">
+          <span class="coach-emblem" aria-hidden="true"><svg class="icon"><use href="#i-coach"/></svg></span>
+          <div><h2 id="coach-heading">Coach</h2><p>Review your week or find your next move.</p></div>
+          <button class="button button-secondary" type="button" data-open="coach">Open coach</button>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <dialog id="log-dialog" class="drawer" aria-labelledby="log-heading">
+    <header class="dialog-header">
+      <div><p class="eyebrow" id="log-day-label">Daily check-in</p><h2 id="log-heading">Log check-in</h2></div>
+      <button class="button icon-button" data-close type="button" aria-label="Close check-in"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <form id="log-form" class="stack-form">
+      <label>Date<input name="logDate" type="date" required></label>
+      <fieldset>
+        <legend>Daily actions</legend>
+        <div class="form-pair">
+          <label>Cardio <span class="field-unit">min</span><input name="cardio" type="number" inputmode="numeric" min="0" max="1440" step="1"></label>
+          <label>Water <span class="field-unit" id="log-water-unit">oz</span><input name="water" type="number" inputmode="decimal" min="0" step="any"></label>
+        </div>
+        <div class="form-pair">
+          <label>Food plan<select name="food"><option value="">Choose…</option><option value="planned">Followed my plan</option><option value="zag">Took a Zag day</option></select></label>
+          <label>Mindset <span class="field-unit">reps</span><input name="mindset" type="number" inputmode="numeric" min="0" max="1000" step="1"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Results</legend>
+        <div class="form-pair">
+          <label>Weight <span class="field-unit" id="log-weight-unit">lb</span><input name="weight" type="number" inputmode="decimal" min="1" step="any"></label>
+          <label>Energy <span class="field-unit">1–10</span><input name="energy" type="number" inputmode="numeric" min="1" max="10" step="1"></label>
+        </div>
+      </fieldset>
+      <label>Journal <span class="field-unit">optional</span><textarea name="journal" rows="3" maxlength="2000" placeholder="What helped today?"></textarea></label>
+      <p class="form-error" data-form-error role="alert" hidden></p>
+      <div class="form-actions"><button type="button" class="button button-secondary" data-close>Cancel</button><button type="submit" class="button button-primary">Save check-in</button></div>
+    </form>
+  </dialog>
+  <dialog id="settings-dialog" class="drawer" aria-labelledby="settings-heading">
+    <header class="dialog-header">
+      <div><p class="eyebrow">Your program</p><h2 id="settings-heading">Settings</h2></div>
+      <button class="button icon-button" data-close type="button" aria-label="Close settings"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <form id="settings-form" class="stack-form">
+      <label>Program start date<input name="startDate" type="date" aria-describedby="start-date-note" required><small class="field-note" id="start-date-note">Sets Day 1 on your timeline.</small></label>
+      <fieldset>
+        <legend>Units</legend>
+        <div class="form-pair">
+          <label>Weight<select name="unit"><option value="lb">Pounds (lb)</option><option value="kg">Kilograms (kg)</option></select></label>
+          <label>Water<select name="waterUnit"><option value="oz">Fluid ounces (oz)</option><option value="L">Liters (L)</option></select></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Personal targets</legend>
+        <label>Goal weight <span class="field-unit" id="settings-weight-unit">lb</span><input name="goalWeight" type="number" inputmode="decimal" min="1" step="any"></label>
+        <div class="form-pair">
+          <label>Cardio per day <span class="field-unit">min</span><input name="cardioGoal" type="number" inputmode="numeric" min="1" max="1440" step="1"></label>
+          <label>Water per day <span class="field-unit" id="settings-water-unit">oz</span><input name="waterGoal" type="number" inputmode="decimal" min="0.01" step="any"></label>
+        </div>
+        <label>Mindset per day <span class="field-unit">reps</span><input name="mindsetGoal" type="number" inputmode="numeric" min="1" max="1000" step="1"></label>
+      </fieldset>
+      <p class="form-error" data-form-error role="alert" hidden></p>
+      <div class="form-actions"><button type="button" class="button button-secondary" data-close>Cancel</button><button type="submit" class="button button-primary">Save settings</button></div>
+    </form>
+  </dialog>
+  <dialog id="quote-dialog" class="daily-dialog" aria-labelledby="daily-quote-heading">
+    <header class="dialog-header">
+      <div class="panel-title"><svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg><h2 class="eyebrow" id="daily-quote-heading">The Daily Code</h2></div>
+      <button class="button icon-button" data-close type="button" aria-label="Close quote"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <figure class="quote-feature">
+      <blockquote id="daily-quote-text"></blockquote>
+      <figcaption><span id="daily-quote-attribution"></span><span id="daily-quote-page"></span></figcaption>
+    </figure>
+    <div class="dialog-actions"><button class="button button-primary" type="button" data-close>Continue</button></div>
+  </dialog>
+  <dialog id="coach-dialog" class="drawer coach-drawer" aria-labelledby="coach-dialog-heading">
+    <header class="dialog-header">
+      <div><span class="coach-emblem" aria-hidden="true"><svg class="icon"><use href="#i-coach"/></svg></span><h2 id="coach-dialog-heading">Coach</h2></div>
+      <button class="button icon-button" data-close type="button" aria-label="Close coach"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <div id="coach-output" class="coach-output" aria-live="polite">Choose a topic to get a suggestion based on your check-ins.</div>
+    <div class="coach-prompts" role="group" aria-label="Coach topics">
+      <button class="button button-secondary" type="button" data-coach="next">What’s my next move?</button>
+      <button class="button button-secondary" type="button" data-coach="week">Review my week</button>
+      <button class="button button-secondary" type="button" data-coach="zag">After a Zag day</button>
+    </div>
+  </dialog>
+</body>
+</html>
