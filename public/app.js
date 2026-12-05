@@ -245,7 +245,7 @@ function drawChart(series, firstDay, lastDay, isWeight) {
   const pad = { left: 7, right: 50, top: 14, bottom: 8 };
   const plotWidth = Math.max(1, width - pad.left - pad.right);
   const plotHeight = Math.max(1, height - pad.top - pad.bottom);
-  const color = '#d9ff69';
+  const color = '#ff8a42';
   const values = series.map((point) => point.value);
   const min = values.length ? Math.min(...values) : 0;
   const max = values.length ? Math.max(...values) : 1;
@@ -287,8 +287,8 @@ function drawChart(series, firstDay, lastDay, isWeight) {
     ctx.lineTo(points[0].x, baseline);
     ctx.closePath();
     const fill = ctx.createLinearGradient(0, pad.top, 0, baseline);
-    fill.addColorStop(0, '#d9ff6938');
-    fill.addColorStop(1, '#d9ff6900');
+    fill.addColorStop(0, `${color}38`);
+    fill.addColorStop(1, `${color}00`);
     ctx.fillStyle = fill;
     ctx.fill();
     trace();
@@ -298,7 +298,7 @@ function drawChart(series, firstDay, lastDay, isWeight) {
     ctx.stroke();
   }
   const point = points.at(-1);
-  ctx.fillStyle = '#d9ff6940';
+  ctx.fillStyle = `${color}40`;
   ctx.beginPath();
   ctx.arc(point.x, point.y, 7, 0, Math.PI * 2);
   ctx.fill();
