@@ -14,7 +14,8 @@ const form = byId('log-form');
 const settingsForm = byId('settings-form');
 const chart = byId('weight-chart');
 const syncButton = byId('sync-label').closest('button');
-const state = { settings: null, entries: {}, ready: false, range: 7, metric: 'weight' };
+const signIn = byId('sign-in');
+const state = { settings: null, entries: {}, ready: false, visitor: false, range: 7, metric: 'weight' };
 const fallbackStart = rememberFirstVisit();
 let toastTimer;
 let lastQuoteNotice;
@@ -79,6 +80,13 @@ function setSyncStatus(label) {
   syncButton.dataset.status = label.toLowerCase();
 }
 
+function setVisitor(visitor) {
+  state.visitor = visitor;
+  syncButton.hidden = visitor;
+  signIn.hidden = !visitor;
+  setText('log-open-label', visitor ? 'Sign in to log' : 'Log check-in');
+}
+
 function updateNavigation() {
   const current = ['#trends', '#timeline'].includes(location.hash) ? location.hash : '#today';
   for (const link of document.querySelectorAll('.rail-nav a[href]')) {
@@ -107,7 +115,9 @@ async function progressRequest(payload) {
   let result;
   try { result = await response.json(); } catch { result = null; }
   if (!response.ok || !result || !('entries' in result)) {
-    throw new Error(result?.error || 'Could not connect to your log. Try again.');
+    const error = new Error(result?.error || 'Could not connect to your log. Try again.');
+    error.status = response.status;
+    throw error;
   }
   state.entries = result.entries;
   state.settings = result.settings;
@@ -480,8 +490,12 @@ async function saveForm(target, dialog, payload, confirmation) {
 }
 
 function handleOpen(name, date) {
-  if (!state.ready) {
+  if (!state.ready && !state.visitor) {
     void connect();
+    return;
+  }
+  if (state.visitor && (name === 'log' || name === 'settings')) {
+    signIn.click();
     return;
   }
   if (name === 'log') openLog(date);
@@ -565,31 +579,41 @@ async function connect() {
   try {
     await progressRequest();
     state.ready = true;
+    setVisitor(false);
     setSyncStatus('Synced');
     render(true);
   } catch (error) {
-    setSyncStatus('Reconnect');
-    showToast(error.message);
+    state.ready = false;
+    if (error.status === 401) {
+      state.entries = {};
+      state.settings = null;
+      setVisitor(true);
+      render(true);
+    } else {
+      setVisitor(false);
+      setSyncStatus('Reconnect');
+      showToast(error.message);
+    }
   } finally {
     connecting = false;
   }
 }
 
 function newDay() {
-  if (!state.ready || renderedDate === localDate()) return;
+  if ((!state.ready && !state.visitor) || renderedDate === localDate()) return;
   render(true);
 }
 
 syncButton.addEventListener('click', () => { void connect(); });
 window.addEventListener('hashchange', updateNavigation);
 new ResizeObserver(() => renderTrend(currentJourney())).observe(chart);
-window.addEventListener('online', () => { if (!state.ready) void connect(); });
+window.addEventListener('online', () => { if (!state.ready && !state.visitor) void connect(); });
 document.addEventListener('visibilitychange', () => {
   newDay();
-  if (state.ready && !document.hidden) maybeShowQuote(currentJourney());
+  if ((state.ready || state.visitor) && !document.hidden) maybeShowQuote(currentJourney());
 });
 for (const dialog of document.querySelectorAll('dialog:not(#quote-dialog)')) {
-  dialog.addEventListener('close', () => { if (state.ready) maybeShowQuote(currentJourney()); });
+  dialog.addEventListener('close', () => { if (state.ready || state.visitor) maybeShowQuote(currentJourney()); });
 }
 window.setInterval(newDay, 60_000);
 updateNavigation();
