@@ -245,7 +245,7 @@ function drawChart(series, firstDay, lastDay, isWeight) {
   const pad = { left: 7, right: 50, top: 14, bottom: 8 };
   const plotWidth = Math.max(1, width - pad.left - pad.right);
   const plotHeight = Math.max(1, height - pad.top - pad.bottom);
-  const color = '#ff8a42';
+  const color = '#d4d4d4';
   const values = series.map((point) => point.value);
   const min = values.length ? Math.min(...values) : 0;
   const max = values.length ? Math.max(...values) : 1;
@@ -266,7 +266,7 @@ function drawChart(series, firstDay, lastDay, isWeight) {
     ctx.lineTo(pad.left + plotWidth, y);
     ctx.stroke();
     if (series.length) {
-      ctx.fillStyle = '#a3aaaa';
+      ctx.fillStyle = '#a6a6a6';
       const label = ceiling - (ceiling - floor) * index / 3;
       ctx.fillText((isWeight ? fixedDecimal : wholeOrDecimal).format(label), width - pad.right + 14, y);
     }
